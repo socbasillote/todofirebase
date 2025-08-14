@@ -14,11 +14,33 @@ const debounce = (fn, delay = 300) => {
 
 export const firebaseSync = (store) => (next) => {
   const debouncedTodosSync = debounce(async (uid, todos) => {
-    if (uid) await TodoService.setTodos(uid, todos);
+    if (!uid) return;
+
+    const safeTodos = todos.filter(todo =>
+      todo?.id && typeof todo.text === 'string' && todo.text.trim() !== ''
+    );
+
+    try {
+      await TodoService.setTodos(uid, safeTodos);
+    } catch (error) {
+      console.error('Error syncing todos:', error);
+    }
   }, 500);
 
   const debouncedSettingsSync = debounce(async (uid, settings) => {
-    if (uid) await SettingsService.setSettings(uid, settings);
+    if (!uid) return;
+
+    const safeSettings = {
+      backgroundColor: settings.backgroundColor || '#ffffff',
+      quote: settings.quote?.trim() || ''
+    };
+
+    try {
+      await SettingsService.setSettings(uid, safeSettings);
+    } catch (error) {
+      console.error('Error syncing settings:', error);
+    }
+    
   }, 500);
 
   return (action) => {

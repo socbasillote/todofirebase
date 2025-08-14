@@ -32,6 +32,7 @@ const todosSlice = createSlice({
   reducers: {
     setTodos(state, action) {
       state.list = action.payload;
+      state.loading = false;
     },
     addTodo(state, action) {
       const text = action.payload.text?.trim();

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import TodoItem from './TodoItem';
 import { fetchTodos } from '../../features/todos/todosSlice';
+import TodoListSkeleton from '../TodoListSkeleton';
 
 export default function TodoList() {
   const dispatch = useDispatch();
@@ -22,9 +23,9 @@ export default function TodoList() {
     if (user) dispatch(fetchTodos(user.uid));
   }, [dispatch, user]);
 
-  if (loading) return <p>Loading todos...</p>;
+  if (loading) {return <TodoListSkeleton />};
   if (error) return <p className="text-red-500">{error}</p>;
-  if (!list.length) return <p>No todos yet!</p>;
+  if (!list.length) return <p className='text-black'>No todos yet!</p>;
 
   return (
     <div>

@@ -33,6 +33,7 @@ export const logoutUser = createAsyncThunk(
   async (_, thunkAPI) => {
     try {
       await AuthService.logout();
+      dispatch(setUser(null))
     } catch (error) {
       return thunkAPI.rejectWithValue(error.message);
     }
@@ -43,6 +44,7 @@ const initialState = {
     user: null,
     loading: false,
     error: null,
+    initialized: false
 };
 
 const authSlice = createSlice({
@@ -51,6 +53,13 @@ const authSlice = createSlice({
     reducers: {
         setUser(state, action) {
             state.user = action.payload ? {uid: action.payload.uid, email: action.payload.email } : null;
+            state.initialized = true;
+        },
+        clearUser(state) {
+          state.user = null;
+        },
+        setInitialized: (state, action) => {
+          state.initialized = action.payload;
         }
     },
   extraReducers: (builder) => {
@@ -90,5 +99,5 @@ const authSlice = createSlice({
     }
 })
 
-export const { setUser } = authSlice.actions;
+export const { setUser, clearUser, setInitialized } = authSlice.actions;
 export default authSlice.reducer;

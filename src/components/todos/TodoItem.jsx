@@ -16,7 +16,7 @@ export default function TodoItem({ todo }) {
   };
 
   return (
-    <div className="flex items-center justify-between mb-2 p-2 border rounded">
+    <div className="flex text-black items-center justify-between p-3 mb-2 bg-gray-200 rounded-lg shadow hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
       {isEditing ? (
         <input
           type="text"
@@ -39,7 +39,9 @@ export default function TodoItem({ todo }) {
         <button onClick={() => setIsEditing(true)} className="text-yellow-500 mr-2">Edit</button>
       )}
 
-      <button onClick={handleDelete} className="text-red-500">Delete</button>
+      <button onClick={handleDelete} className="px-2 py-1 bg-red-500 hover:bg-red-600 text-white rounded transition duration-200">
+        ❌
+      </button>
     </div>
   );
 }

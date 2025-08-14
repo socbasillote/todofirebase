@@ -18,7 +18,7 @@ export default function QuoteInput() {
         value={input}
         onChange={(e) => setInput(e.target.value)}
         placeholder="Enter a quote"
-        className="border p-2 rounded flex-1"
+        className="border p-2 rounded flex-1 text-black"
       />
       <button onClick={handleSave} className="bg-blue-500 text-white px-4 rounded">
         Save

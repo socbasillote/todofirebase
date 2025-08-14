@@ -6,7 +6,8 @@ export const fetchSettings = createAsyncThunk(
   'settings/fetchSettings',
   async (uid, thunkAPI) => {
     try {
-      return await SettingsService.getSettings(uid);
+       const settings = await SettingsService.getSettings(uid);
+       return settings;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.message);
     }
@@ -23,16 +24,22 @@ const settingsSlice = createSlice({
   },
   reducers: {
     setSettings(state, action) {
-      const { backgroundColor, quote } = action.payload;
-      if (backgroundColor !== undefined) state.backgroundColor = backgroundColor;
-      if (quote !== undefined) state.quote = quote;
+      Object.assign(state, action.payload);
     },
     updateBackgroundColor(state, action) {
       state.backgroundColor = action.payload;
+      localStorage.setItem('backgroundColor', action.payload);
     },
     updateQuote(state, action) {
       state.quote = action.payload;
+      localStorage.setItem('quote', action.payload)
     },
+    loadSettingsFromLocal: (state) => {
+      const storedBg = localStorage.getItem('backgroundColor');
+      const storedQuote = localStorage.getItem('quote');
+      if (storedBg) state.backgroundColor = storedBg;
+      if (storedQuote) state.quote = storedQuote;
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -53,5 +60,5 @@ const settingsSlice = createSlice({
   },
 });
 
-export const { setSettings, updateBackgroundColor, updateQuote } = settingsSlice.actions;
+export const { setSettings, updateBackgroundColor, updateQuote, loadSettingsFromLocal } = settingsSlice.actions;
 export default settingsSlice.reducer;
